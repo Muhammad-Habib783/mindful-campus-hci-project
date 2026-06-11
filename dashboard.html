@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mindful Campus Dashboard - Your Personal Mental Wellness Space">
+    <title>Dashboard | Mindful Campus</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="floating-bg-elements" aria-hidden="true">
+        <div class="floating-bg bg-1">🌿</div>
+        <div class="floating-bg bg-2">💚</div>
+        <div class="floating-bg bg-3">🌈</div>
+        <div class="floating-bg bg-4">🧘</div>
+        <div class="floating-bg bg-5">✨</div>
+        <div class="floating-bg bg-6">🌸</div>
+    </div>
+
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Dashboard navigation">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <span class="logo-icon">🧠</span>
+                <span>Mindful<span class="logo-accent">Campus</span></span>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span class="toggle-bar"></span><span class="toggle-bar"></span><span class="toggle-bar"></span>
+            </button>
+        </div>
+        <div class="user-profile" id="userProfile">
+            <div class="avatar-wrapper">
+                <div class="avatar" id="userAvatar">👩‍🎓</div>
+                <span class="online-indicator" title="Online"></span>
+            </div>
+            <div class="user-info">
+                <h3 id="userName">Student</h3>
+                <p id="userEmail">student@campus.edu</p>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-item active" data-section="overview"><span class="nav-icon">🏠</span><span class="nav-text">Overview</span></a></li>
+                <li><a href="#mood-tracker" class="nav-item" data-section="mood-tracker"><span class="nav-icon">📊</span><span class="nav-text">Mood Tracker</span></a></li>
+                <li><a href="#breathing" class="nav-item" data-section="breathing"><span class="nav-icon">🌬️</span><span class="nav-text">Breathing</span></a></li>
+                <li><a href="#sleep" class="nav-item" data-section="sleep"><span class="nav-icon">😴</span><span class="nav-text">Sleep Tracker</span></a></li>
+                <li><a href="#resources" class="nav-item" data-section="resources"><span class="nav-icon">📚</span><span class="nav-text">Resources</span></a></li>
+                <li><a href="#journal" class="nav-item" data-section="journal"><span class="nav-icon">📝</span><span class="nav-text">Journal</span></a></li>
+                <li><a href="#crisis" class="nav-item crisis-nav" data-section="crisis"><span class="nav-icon">🆘</span><span class="nav-text">Crisis Support</span></a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline btn-sm" id="logoutBtn"><span>🚪</span> Log Out</button>
+        </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content" id="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+                <div class="greeting">
+                    <h2 id="greetingText">Good Morning</h2>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="streak-badge" title="Your wellness streak"><span>🔥</span> <span id="streakCount">0</span> Day Streak</div>
+                <button class="notification-btn" id="notificationBtn" aria-label="Notifications">🔔<span class="notification-dot" id="notificationDot"></span></button>
+                <div class="topbar-avatar" id="topbarAvatar">👩‍🎓</div>
+            </div>
+        </header>
+
+        <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb" style="padding:0.5rem 0;font-size:0.85rem;color:#748078;display:flex;gap:0.5rem;align-items:center;">
+            <a href="#overview" style="color:#2d9d5f;text-decoration:none;">🏠 Home</a>
+            <span>›</span>
+            <span id="breadcrumbCurrent">Overview</span>
+        </div>
+
+        <div class="dashboard-sections">
+           <!-- Overview Section -->
+<section class="dashboard-section active" id="overview">
+    <div class="section-header">
+        <h2>🏠 Your Wellness Overview</h2>
+        <p>Here's a real-time snapshot of your mental wellness journey</p>
+    </div>
+
+    <!-- Quick Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card overview-stat" tabindex="0" aria-label="Current mood: Good">
+            <div class="stat-icon" id="overviewMoodIcon">😊</div>
+            <div class="stat-info">
+                <span class="stat-value" id="currentMood">Good</span>
+                <span class="stat-label">Current Mood</span>
+                <span class="stat-update" id="moodUpdateTime">Today</span>
+            </div>
+        </div>
+        <div class="stat-card overview-stat" tabindex="0" aria-label="Day streak: 0">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+                <span class="stat-value" id="streakDays">0</span>
+                <span class="stat-label">Day Streak</span>
+                <span class="stat-update">Keep going!</span>
+            </div>
+        </div>
+        <div class="stat-card overview-stat" tabindex="0" aria-label="Breathing sessions: 0">
+            <div class="stat-icon">🌬️</div>
+            <div class="stat-info">
+                <span class="stat-value" id="breathSessions">0</span>
+                <span class="stat-label">Breathing Sessions</span>
+                <span class="stat-update">This week</span>
+            </div>
+        </div>
+        <div class="stat-card overview-stat" tabindex="0" aria-label="Journal entries: 0">
+            <div class="stat-icon">📝</div>
+            <div class="stat-info">
+                <span class="stat-value" id="journalEntries">0</span>
+                <span class="stat-label">Journal Entries</span>
+                <span class="stat-update">Total</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div class="overview-grid">
+        <!-- Weekly Mood Chart -->
+        <div class="card overview-chart-card">
+            <div class="card-header">
+                <h3>📈 Weekly Mood Overview</h3>
+                <span class="card-badge" id="moodWeekRange">This Week</span>
+            </div>
+            <div class="mood-chart" id="moodChart" role="img" aria-label="Weekly mood chart showing emotions each day">
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Mon" style="height:60%">
+                        <span class="chart-emoji">🙂</span>
+                    </div>
+                    <span class="chart-day-label">Mon</span>
+                </div>
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Tue" style="height:70%">
+                        <span class="chart-emoji">🙂</span>
+                    </div>
+                    <span class="chart-day-label">Tue</span>
+                </div>
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Wed" style="height:50%">
+                        <span class="chart-emoji">😐</span>
+                    </div>
+                    <span class="chart-day-label">Wed</span>
+                </div>
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Thu" style="height:40%">
+                        <span class="chart-emoji">😔</span>
+                    </div>
+                    <span class="chart-day-label">Thu</span>
+                </div>
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Fri" style="height:80%">
+                        <span class="chart-emoji">😊</span>
+                    </div>
+                    <span class="chart-day-label">Fri</span>
+                </div>
+                <div class="chart-bar-group">
+                    <div class="chart-bar" data-day="Sat" style="height:90%">
+                        <span class="chart-emoji">😊</span>
+                    </div>
+                    <span class="chart-day-label">Sat</span>
+                </div>
+                <div class="chart-bar-group today-group">
+                    <div class="chart-bar today-bar" data-day="Today" style="height:75%">
+                        <span class="chart-emoji" id="todayEmoji">🙂</span>
+                    </div>
+                    <span class="chart-day-label today-label">Today</span>
+                </div>
+            </div>
+            <div class="chart-legend">
+                <span>😊 Great</span><span>🙂 Good</span><span>😐 Okay</span><span>😔 Low</span><span>😢 Struggling</span>
+            </div>
+        </div>
+
+        <!-- Sleep Summary Card -->
+        <div class="card overview-sleep-card" onclick="navigateTo('sleep')" style="cursor:pointer;">
+    <div class="card-header">
+        <h3>😴 Sleep Summary</h3>
+      
+    </div>
+            <div class="sleep-summary-content">
+                <div class="sleep-summary-stat">
+                    <span class="sleep-summary-value" id="overviewSleepHours">-- hrs</span>
+                    <span class="sleep-summary-label">Last Night</span>
+                </div>
+                <div class="sleep-summary-stat">
+                    <span class="sleep-summary-value" id="overviewSleepQuality">--/5</span>
+                    <span class="sleep-summary-label">Quality</span>
+                </div>
+                <div class="sleep-summary-stat">
+                    <span class="sleep-summary-value" id="overviewSleepStreak">0</span>
+                    <span class="sleep-summary-label">Day Streak</span>
+                </div>
+            </div>
+            <div class="sleep-status-message" id="sleepStatusMessage">
+                No sleep data yet. Start tracking!
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h3>⚡ Quick Actions</h3>
+        <div class="actions-grid">
+            <button class="action-card" onclick="navigateTo('mood-tracker')" aria-label="Check your mood">
+                <span class="action-icon">📊</span>
+                <span class="action-label">Check Mood</span>
+                <span class="action-desc">Log how you feel</span>
+            </button>
+            <button class="action-card" onclick="navigateTo('breathing')" aria-label="Start breathing exercise">
+                <span class="action-icon">🌬️</span>
+                <span class="action-label">Breathe</span>
+                <span class="action-desc">5 min exercise</span>
+            </button>
+            <button class="action-card" onclick="navigateTo('sleep')" aria-label="Log your sleep">
+                <span class="action-icon">😴</span>
+                <span class="action-label">Log Sleep</span>
+                <span class="action-desc">Track rest</span>
+            </button>
+            <button class="action-card" onclick="navigateTo('journal')" aria-label="Write in journal">
+                <span class="action-icon">📝</span>
+                <span class="action-label">Journal</span>
+                <span class="action-desc">Write thoughts</span>
+            </button>
+            <button class="action-card" onclick="document.getElementById('chatbotToggle').click()" aria-label="Talk to AI companion">
+                <span class="action-icon">💬</span>
+                <span class="action-label">Chat</span>
+                <span class="action-desc">Talk to Buddy</span>
+            </button>
+            <button class="action-card" onclick="navigateTo('crisis')" aria-label="Get crisis support">
+                <span class="action-icon">🆘</span>
+                <span class="action-label">Get Help</span>
+                <span class="action-desc">Crisis support</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Wellness Tip of the Day -->
+    <div class="card wellness-tip-card">
+        <div class="tip-header">
+            <span class="tip-icon-large">💡</span>
+            <div>
+                <h3>Wellness Tip of the Day</h3>
+                <p id="wellnessTip">Stay hydrated! Drinking water throughout the day helps maintain energy and focus.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <!-- Mood Tracker -->
+            <section class="dashboard-section" id="mood-tracker">
+                <div class="section-header"><h2>📊 Mood Tracker</h2><p>Track how you're feeling</p></div>
+                <div class="card">
+                    <h3>How are you feeling?</h3>
+                    <div class="mood-selector" role="radiogroup">
+                        <button class="mood-option" data-mood="great"><span class="mood-emoji">😊</span><span class="mood-label">Great</span></button>
+                        <button class="mood-option" data-mood="good"><span class="mood-emoji">🙂</span><span class="mood-label">Good</span></button>
+                        <button class="mood-option" data-mood="okay"><span class="mood-emoji">😐</span><span class="mood-label">Okay</span></button>
+                        <button class="mood-option" data-mood="low"><span class="mood-emoji">😔</span><span class="mood-label">Low</span></button>
+                        <button class="mood-option" data-mood="struggling"><span class="mood-emoji">😢</span><span class="mood-label">Struggling</span></button>
+                    </div>
+                    <div class="mood-feedback" id="moodFeedback"></div>
+                    <div class="mood-notes">
+                        <label for="moodNote">Note (optional)</label>
+                        <textarea id="moodNote" rows="2" placeholder="What's contributing to how you feel?"></textarea>
+                        <button class="btn btn-primary" id="saveMoodBtn">💾 Save Mood</button>
+                    </div>
+                </div>
+                <div class="card"><h3>📅 Mood History</h3><div class="mood-timeline" id="moodTimeline"></div></div>
+            </section>
+
+            <!-- Breathing -->
+            <section class="dashboard-section" id="breathing">
+                <div class="section-header"><h2>🌬️ Breathing Exercises</h2><p>Choose a technique</p></div>
+                <div class="breathing-techniques-grid">
+                    <div class="technique-card active" data-technique="box"><div class="technique-icon">📦</div><h4>Box Breathing</h4><p>4-4-4-4 | Focus & Calm</p></div>
+                    <div class="technique-card" data-technique="relax"><div class="technique-icon">😌</div><h4>4-7-8 Relaxation</h4><p>Sleep & Anxiety</p></div>
+                    <div class="technique-card" data-technique="energize"><div class="technique-icon">⚡</div><h4>Energizing Breath</h4><p>Quick Energy Boost</p></div>
+                    <div class="technique-card" data-technique="calm"><div class="technique-icon">🌊</div><h4>Calming Waves</h4><p>Gentle Relaxation</p></div>
+                </div>
+                <div class="card breathing-card">
+                    <div class="breath-container">
+                        <div class="breath-info-bar"><span class="breath-technique-name" id="techniqueName">Box Breathing</span><span class="breath-rounds" id="breathRounds">Round 0/3</span></div>
+                        <div class="breath-circle-wrapper">
+                            <div class="breath-circle" id="breathCircle" tabindex="0" role="button">
+                                <div class="breath-inner"><span class="breath-timer" id="breathTimer">4</span><span class="breath-unit">sec</span></div>
+                                <svg class="breath-progress" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" class="breath-track"/><circle cx="100" cy="100" r="90" class="breath-fill" id="breathFill"/></svg>
+                                <div class="breath-particles" id="breathParticles"></div>
+                            </div>
+                        </div>
+                        <p class="breath-instruction" id="breathInstruction">Press the circle to begin</p>
+                        <div class="breath-phase-indicators" id="breathPhases">
+                            <span class="phase-dot active">Inhale</span><span class="phase-arrow">→</span>
+                            <span class="phase-dot">Hold</span><span class="phase-arrow">→</span>
+                            <span class="phase-dot">Exhale</span><span class="phase-arrow">→</span>
+                            <span class="phase-dot">Hold</span>
+                        </div>
+                        <div class="breath-controls">
+                            <button class="btn btn-primary" id="startBreathBtn">▶️ Start</button>
+                            <button class="btn btn-outline" id="pauseBreathBtn">⏸️ Pause</button>
+                            <button class="btn btn-outline" id="resetBreathBtn">🔄 Reset</button>
+                            <button class="btn btn-outline" id="skipBreathBtn">⏭️ Skip</button>
+                        </div>
+                        <div class="breath-stats">
+                            <span>Sessions: <strong id="breathCount">0</strong></span>
+                            <span>Time: <strong id="breathTotalTime">0</strong> min</span>
+                            <span>Streak: <strong id="breathStreak">0</strong> days</span>
+                        </div>
+                        <div class="breath-audio-toggle">
+                            <label class="audio-label"><input type="checkbox" id="audioGuide" checked><span>🔔 Voice</span></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sleep Tracker Section -->
+<section class="dashboard-section" id="sleep">
+    <div class="section-header">
+        <h2>😴 Sleep Tracker</h2>
+        <p>Track your sleep patterns and improve your rest quality</p>
+    </div>
+
+    <!-- Sleep Quality Stats Overview -->
+    <div class="stats-grid">
+        <div class="stat-card sleep-stat">
+            <div class="stat-icon">⏱️</div>
+            <div class="stat-info">
+                <span class="stat-value" id="avgSleepHours">-- hrs</span>
+                <span class="stat-label">Average Sleep Duration</span>
+            </div>
+        </div>
+        <div class="stat-card sleep-stat">
+            <div class="stat-icon">🌙</div>
+            <div class="stat-info">
+                <span class="stat-value" id="avgBedtime">--</span>
+                <span class="stat-label">Average Bedtime</span>
+            </div>
+        </div>
+        <div class="stat-card sleep-stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+                <span class="stat-value" id="avgQuality">--/5</span>
+                <span class="stat-label">Average Sleep Quality</span>
+            </div>
+        </div>
+        <div class="stat-card sleep-stat">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-info">
+                <span class="stat-value" id="sleepStreak">0</span>
+                <span class="stat-label">Day Tracking Streak</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sleep Log Card -->
+    <div class="card sleep-log-card">
+        <div class="card-header">
+            <h3>🌙 Log Last Night's Sleep</h3>
+            <span class="card-badge" id="lastLogDate">No entry today</span>
+        </div>
+        <p class="card-subtitle">Record your sleep to discover patterns and improve your rest</p>
+        
+        <div class="sleep-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sleepTime">
+                        <span class="label-icon">🛏️</span> Bedtime
+                    </label>
+                    <input type="time" id="sleepTime" value="23:00" aria-label="Select your bedtime">
+                    <span class="form-hint">When did you go to bed?</span>
+                </div>
+                <div class="form-group">
+                    <label for="wakeTime">
+                        <span class="label-icon">⏰</span> Wake Time
+                    </label>
+                    <input type="time" id="wakeTime" value="07:00" aria-label="Select your wake time">
+                    <span class="form-hint">When did you wake up?</span>
+                </div>
+            </div>
+            
+            <div class="sleep-hours-preview" id="sleepHoursDisplay" aria-live="polite">
+                <span class="preview-icon">🕐</span>
+                <span class="preview-text">8 hours of sleep</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sleepQuality">
+                        <span class="label-icon">⭐</span> Sleep Quality
+                    </label>
+                    <select id="sleepQuality" aria-label="Rate your sleep quality">
+                        <option value="5">😊 Excellent - Woke up refreshed</option>
+                        <option value="4">🙂 Good - Slept well</option>
+                        <option value="3">😐 Fair - Some disturbances</option>
+                        <option value="2">😔 Poor - Restless night</option>
+                        <option value="1">😢 Very Poor - Barely slept</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sleepDreams">
+                        <span class="label-icon">💭</span> Dreams
+                    </label>
+                    <select id="sleepDreams" aria-label="Describe your dreams">
+                        <option value="none">None remembered</option>
+                        <option value="pleasant">😊 Pleasant dreams</option>
+                        <option value="neutral">😐 Neutral dreams</option>
+                        <option value="unpleasant">😟 Unpleasant dreams</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="sleepNotes">
+                    <span class="label-icon">📝</span> Notes (optional)
+                </label>
+                <textarea id="sleepNotes" rows="2" placeholder="What affected your sleep? (e.g., caffeine, stress, exercise, late studying...)"></textarea>
+                <span class="form-hint">Track factors to identify what helps or harms your sleep</span>
+            </div>
+
+            <div class="sleep-form-actions">
+                <button class="btn btn-primary btn-lg" id="saveSleepBtn">
+                    💾 Save Sleep Log
+                </button>
+                <span class="form-feedback" id="sleepSaveFeedback"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weekly Sleep Chart -->
+    <div class="card sleep-chart-card">
+        <div class="card-header">
+            <h3>📊 Your Sleep This Week</h3>
+            <span class="sleep-target-badge">🎯 Target: 7-9 hours</span>
+        </div>
+        <div class="sleep-chart-container">
+            <div class="sleep-chart-y-axis">
+                <span>10h</span><span>8h</span><span>6h</span><span>4h</span><span>2h</span><span>0h</span>
+            </div>
+            <div class="sleep-chart" id="sleepChart" role="img" aria-label="Weekly sleep chart showing hours slept each day">
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Mon">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Mon</span>
+                </div>
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Tue">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Tue</span>
+                </div>
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Wed">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Wed</span>
+                </div>
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Thu">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Thu</span>
+                </div>
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Fri">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Fri</span>
+                </div>
+                <div class="sleep-bar-group">
+                    <div class="sleep-bar" data-day="Sat">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label">Sat</span>
+                </div>
+                <div class="sleep-bar-group today-group">
+                    <div class="sleep-bar today-bar" data-day="Today">
+                        <span class="sleep-hour">--</span>
+                    </div>
+                    <span class="sleep-day-label today-label">Today</span>
+                </div>
+            </div>
+        </div>
+      
+
+    <!-- Sleep Tips -->
+    <div class="card sleep-tips-card">
+        <h3>💡 Personalized Sleep Tips</h3>
+        <p class="card-subtitle">Based on your sleep patterns, here are recommendations</p>
+        <div class="sleep-tips-grid" id="sleepTips">
+            <div class="sleep-tip-card" id="tip-consistency">
+                <span class="tip-icon">⏰</span>
+                <h4>Consistent Schedule</h4>
+                <p>Go to bed and wake up at the same time every day, even on weekends. This regulates your body's internal clock.</p>
+                <div class="tip-status warning" id="tipStatus1">⚠️ Needs attention</div>
+            </div>
+            <div class="sleep-tip-card" id="tip-screen">
+                <span class="tip-icon">📱</span>
+                <h4>Screen-Free Wind-Down</h4>
+                <p>Avoid screens 30-60 minutes before bed. Blue light from devices suppresses melatonin production.</p>
+                <div class="tip-status success" id="tipStatus2">✅ On track</div>
+            </div>
+            <div class="sleep-tip-card" id="tip-duration">
+                <span class="tip-icon">⏱️</span>
+                <h4>7-9 Hour Target</h4>
+                <p>Aim for 7-9 hours of sleep. Less than 7 hours can affect memory, mood, and academic performance.</p>
+                <div class="tip-status warning" id="tipStatus3">⚠️ Below target</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Resources Section -->
+<section class="dashboard-section" id="resources">
+    <div class="section-header">
+        <h2>📚 Wellness Resources</h2>
+        <p>Evidence-based tools and educational content for your mental wellness</p>
+    </div>
+
+    <!-- KEPT: Voice-Guided Meditation -->
+    <div class="card featured-resource">
+        <div class="featured-badge">🌟 Featured</div>
+        <div class="featured-content">
+            <div class="featured-left">
+                <span class="featured-icon">🧘</span>
+                <h3>Voice-Guided Meditation</h3>
+                <p>Choose your duration and let our calming voice guide you through a peaceful meditation session.</p>
+                <div class="duration-selector">
+                    <button class="duration-btn" onclick="setMeditation(3)">3 min</button>
+                    <button class="duration-btn active" onclick="setMeditation(5)">5 min</button>
+                    <button class="duration-btn" onclick="setMeditation(10)">10 min</button>
+                    <button class="duration-btn" onclick="setMeditation(15)">15 min</button>
+                </div>
+                <div class="meditation-display">
+                    <div class="meditation-circle" id="meditationCircle">
+                        <span id="medTimerDisplay">5:00</span>
+                        <span class="med-state" id="medState">Ready</span>
+                    </div>
+                    <div class="meditation-actions">
+                        <button class="btn btn-primary" id="medStartBtn" onclick="toggleMeditation()">▶ Start</button>
+                        <button class="btn btn-outline" onclick="resetMeditation()">🔄 Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Meaningful Resource Cards -->
+    <div class="resources-grid">
+        
+        <!-- PHQ-9 Depression Screening -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">📋</span>
+                <span class="resource-badge">Clinical Tool</span>
+            </div>
+            <h4>PHQ-9 Depression Screening</h4>
+            <p>9-question clinically validated screening tool used by doctors worldwide.</p>
+            <div id="phq9-container" style="margin-top:0.5rem;">
+                <button class="btn btn-primary btn-full" onclick="startPhq9()">📝 Start Assessment</button>
+                <div id="phq9-result" style="display:none;margin-top:0.5rem;"></div>
+            </div>
+        </article>
+
+        <!-- GAD-7 Anxiety Screening -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">😰</span>
+                <span class="resource-badge">Clinical Tool</span>
+            </div>
+            <h4>GAD-7 Anxiety Screening</h4>
+            <p>7-question screening for Generalized Anxiety Disorder.</p>
+            <div id="gad7-container" style="margin-top:0.5rem;">
+                <button class="btn btn-primary btn-full" onclick="startGad7()">📝 Take Assessment</button>
+                <div id="gad7-result" style="display:none;margin-top:0.5rem;"></div>
+            </div>
+        </article>
+
+        <!-- 5-4-3-2-1 Grounding -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">🧘</span>
+                <span class="resource-badge">Instant Relief</span>
+            </div>
+            <h4>5-4-3-2-1 Grounding</h4>
+            <p>Stop anxiety attacks in minutes using your 5 senses to ground in the present.</p>
+            <button class="btn btn-primary btn-full" onclick="startGrounding()">🧘 Guide Me</button>
+            <div id="grounding-output" style="margin-top:0.5rem;display:none;"></div>
+        </article>
+
+        <!-- Thought Challenging (CBT) -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">🧠</span>
+                <span class="resource-badge">CBT Tool</span>
+            </div>
+            <h4>Thought Challenging</h4>
+            <p>Challenge negative thoughts with evidence-based CBT questioning.</p>
+            <div style="margin-top:0.5rem;">
+                <input type="text" id="negativeThought" placeholder="What negative thought bothers you?" style="width:100%;padding:0.5rem;margin-bottom:0.4rem;border:1px solid #cbd5cc;border-radius:8px;font-size:0.85rem;">
+                <button class="btn btn-primary btn-full" onclick="challengeThought()">🔍 Challenge This</button>
+                <div id="thought-result" style="margin-top:0.4rem;display:none;"></div>
+            </div>
+        </article>
+
+        <!-- Sleep Hygiene -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">😴</span>
+                <span class="resource-badge">Sleep Science</span>
+            </div>
+            <h4>Sleep Hygiene Check</h4>
+            <p>Rate your sleep habits for personalized recommendations.</p>
+            <button class="btn btn-primary btn-full" onclick="startSleepHygiene()">😴 Check Habits</button>
+            <div id="sleep-hygiene-result" style="margin-top:0.5rem;display:none;"></div>
+        </article>
+
+        <!-- Safety Plan -->
+        <article class="resource-card enhanced">
+            <div class="resource-card-header">
+                <span class="resource-emoji">🆘</span>
+                <span class="resource-badge">Safety Tool</span>
+            </div>
+            <h4>Personal Safety Plan</h4>
+            <p>Create a crisis plan with coping strategies and emergency contacts.</p>
+            <button class="btn btn-primary btn-full" onclick="startSafetyPlan()">📝 Create Plan</button>
+            <div id="safety-plan-output" style="margin-top:0.5rem;display:none;"></div>
+        </article>
+    </div>
+</section>
+
+            <!-- Journal -->
+            <section class="dashboard-section" id="journal">
+                <div class="section-header"><h2>📝 Your Journal</h2><p>Write your thoughts</p></div>
+                <div class="card">
+                    <div class="journal-header"><h3>New Entry</h3></div>
+                    <div class="form-group"><label for="journalTitle">Title</label><input type="text" id="journalTitle" placeholder="Entry title..."></div>
+                    <div class="form-group"><label for="journalContent">Your Thoughts</label><textarea id="journalContent" rows="6" placeholder="What's on your mind?"></textarea></div>
+                    <div class="journal-mood-tag">
+                        <button class="mood-tag" data-tag="happy">😊 Happy</button>
+                        <button class="mood-tag" data-tag="grateful">🙏 Grateful</button>
+                        <button class="mood-tag" data-tag="anxious">😰 Anxious</button>
+                        <button class="mood-tag" data-tag="tired">😴 Tired</button>
+                        <button class="mood-tag" data-tag="motivated">💪 Motivated</button>
+                    </div>
+                    <button class="btn btn-primary" id="saveJournalBtn">💾 Save Entry</button>
+                </div>
+                <div class="card"><h3>📖 Recent Entries</h3><div class="entries-list" id="entriesList"></div></div>
+            </section>
+
+            <!-- Crisis Support -->
+            <section class="dashboard-section" id="crisis">
+                <div class="section-header"><h2>🆘 Crisis Support (Pakistan)</h2><p>Immediate help is available</p></div>
+                <div class="crisis-banner">
+                    <div class="crisis-alert"><span class="crisis-alert-icon">⚠️</span><div><h3>Need Immediate Help?</h3><p>Trained counselors available 24/7</p></div></div>
+                    <div class="crisis-hotline-box"><span class="crisis-number">1166</span><span class="crisis-label">National Mental Health Helpline</span></div>
+                </div>
+                <div class="crisis-options-grid">
+                    <a href="tel:1166" class="crisis-option-card emergency"><span class="crisis-option-icon">📞</span><h4>1166 Helpline</h4><p>National Mental Health</p></a>
+                    <a href="tel:03168275336" class="crisis-option-card"><span class="crisis-option-icon">🤝</span><h4>Taskeen</h4><p>0316-8275336</p></a>
+                    <a href="tel:080022444" class="crisis-option-card"><span class="crisis-option-icon">👥</span><h4>Rozan</h4><p>0800-22444</p></a>
+                    <a href="tel:1122" class="crisis-option-card"><span class="crisis-option-icon">🚑</span><h4>Rescue 1122</h4><p>Emergency</p></a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-container">
+            <span class="modal-icon">🚪</span>
+            <h3>Ready to leave?</h3>
+            <p>Your data is saved.</p>
+            <div class="modal-actions"><button class="btn btn-outline" id="cancelLogout">Stay</button><button class="btn btn-primary" id="confirmLogout">Log Out</button></div>
+        </div>
+    </div>
+
+    <div class="chatbot-widget" id="chatbotWidget">
+        <button class="chatbot-toggle" id="chatbotToggle"><span class="chatbot-toggle-icon">💬</span></button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <span class="chatbot-avatar">🧠</span><div><h3>Mindful Buddy</h3><p>Online</p></div>
+                <button class="chatbot-btn-icon" id="closeChat">✕</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chat-message bot-message"><div class="message-avatar">🧠</div><div class="message-content"><p>Hi! 👋 I'm Mindful Buddy. How are you feeling?</p></div></div>
+            </div>
+            <div class="chatbot-suggestions" id="chatbotSuggestions">
+                <button class="suggestion-chip" data-message="I'm stressed about exams">😰 Exam stress</button>
+                <button class="suggestion-chip" data-message="I've been feeling down">😢 Feeling down</button>
+                <button class="suggestion-chip" data-message="I can't sleep">😴 Can't sleep</button>
+                <button class="suggestion-chip" data-message="I'm overwhelmed">🌊 Overwhelmed</button>
+            </div>
+            <div class="chatbot-typing" id="chatbotTyping" style="display:none"><span>Thinking...</span></div>
+            <div class="chatbot-input-area">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message...">
+                <button class="chatbot-send-btn" id="chatbotSendBtn">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="shortcutsModal">
+        <div class="modal-container" style="max-width:450px">
+            <span class="modal-icon">⌨️</span><h3>Keyboard Shortcuts</h3>
+            <p style="text-align:left;line-height:2.5">
+                <span class="kbd">Ctrl+M</span> Mood<br>
+                <span class="kbd">Ctrl+B</span> Breathing<br>
+                <span class="kbd">Ctrl+S</span> Sleep<br>
+                <span class="kbd">Ctrl+J</span> Journal<br>
+                <span class="kbd">Ctrl+R</span> Resources<br>
+                <span class="kbd">Ctrl+H</span> Crisis<br>
+                <span class="kbd">?</span> Shortcuts<br>
+                <span class="kbd">Esc</span> Close
+            </p>
+            <button class="btn btn-primary" onclick="document.getElementById('shortcutsModal').classList.remove('active')">Got it!</button>
+        </div>
+    </div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+
+<script src="dashboard.js"></script>
+<script src="chatfix.js"></script>
+    
+
+
+
+</body>
+</html>
